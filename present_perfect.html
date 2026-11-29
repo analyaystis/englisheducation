@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Present Perfect</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--m:#4A1A26;--m2:#7A2E40;--g:#5F7284;--bg:#F1E9DB;--card:#FBF7EF;--ink:#2B1F22;--line:#DCE3E8;--pf:#c2185b;--ps:#1d6fa5;--ok:#2f7d5b;--bad:#b3362f;color-scheme:light}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif;padding-bottom:45px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0;line-height:1.15}
+header{background:var(--m);color:#F1E9DB;text-align:center;padding:36px 20px 17px}
+header h1{font-size:clamp(34px,7vw,52px)}header p{margin:8px 0 0;color:#d9c3b3}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:var(--m);padding:0 16px 18px}
+nav button{font:800 14px Manrope,sans-serif;border:1.5px solid #F1E9DB;background:transparent;color:#F1E9DB;padding:9px 20px;border-radius:999px;cursor:pointer}
+nav button.on{background:#F1E9DB;color:var(--m)}
+main{max-width:900px;margin:0 auto;padding:0 18px}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:clamp(26px,5vw,35px);color:var(--m2);margin:38px 0 13px;border-bottom:2px solid var(--m2);padding-bottom:7px;scroll-margin-top:16px}
+h3{font-size:24px;color:var(--m2);margin-bottom:5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:13px}
+.card>p{margin:5px 0}
+.use{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--pf);border-radius:14px;padding:13px 18px;margin-bottom:13px}
+.use h3{color:var(--pf)}
+.why{color:var(--g);font-size:14px;margin:0 0 8px}
+.ex{margin:7px 0}.ex b,.pf{color:var(--pf);font-weight:800}.ex span{display:block;color:var(--g);font-size:14px}
+.ps{color:var(--ps);font-weight:800}.ru{color:var(--g);font-size:14px}
+.big{font:700 clamp(38px,9vw,58px) 'Cormorant Garamond',serif;color:var(--pf);text-align:center;margin:3px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);margin:8px 0 16px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--m);color:#F1E9DB}
+td.l{background:#e8dfcd;font-weight:800}
+.line{display:flex;align-items:stretch;gap:7px;margin:14px 0}
+.line div{flex:1;border-radius:11px;padding:10px;color:#fff;text-align:center;font-size:14px}
+.line b{display:block;font:700 21px 'Cormorant Garamond',serif}
+.line .ar{flex:none;background:none;color:var(--m2);font-size:24px;padding:0;align-self:center}
+.mk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mk div{background:var(--card);border:1px solid var(--line);border-left:7px solid var(--m2);border-radius:10px;padding:10px 14px;font-size:14px}
+.mk b{color:var(--m2);font-size:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pair>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pair .s{border-top:5px solid var(--ps)}.pair .p{border-top:5px solid var(--pf)}
+.pair small{display:block;font-weight:800;color:var(--g);margin-bottom:4px;text-transform:uppercase;font-size:11px;letter-spacing:.7px}
+.note{background:#eee3d7;border-left:6px solid var(--m2);padding:12px 15px;border-radius:10px;margin:12px 0}
+.jump{display:inline-block;color:var(--m2);font-weight:800;text-decoration:none;border-bottom:1px dashed var(--m2);margin-top:5px}
+.jump:hover{color:var(--pf)}
+.back{display:inline-block;margin:8px 0 4px;color:var(--g);font-size:13px;font-weight:800;text-decoration:none}
+.back:hover{color:var(--m2)}
+.mis{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mis div{border-radius:10px;padding:10px 13px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.mis .x{border-left:6px solid var(--bad)}.mis .v{border-left:6px solid var(--ok)}
+.step{display:flex;gap:12px;align-items:flex-start;margin:9px 0}
+.step i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--m);color:#fff;font:700 17px/32px Manrope;text-align:center;font-style:normal}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 15px;margin:9px 0 15px}
+summary{cursor:pointer;font-weight:800;color:var(--m2)}
+ol{padding-left:22px;margin:0}li{margin-bottom:12px}
+.hint{color:var(--g);font-size:13px}
+footer{text-align:center;margin-top:42px;font:600 24px 'Cormorant Garamond',serif;color:var(--g)}
+@media(max-width:620px){.mis,.pair,.mk{grid-template-columns:1fr}.line{flex-direction:column}.line .ar{transform:rotate(90deg);align-self:center}.card{padding:13px}.use{padding:12px 14px}table{font-size:13px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header><h1>Present Perfect</h1><p>Прошлое, которое связано с настоящим</p></header>
+<nav>
+<button class="on" onclick="tab('rule',this)">Правило</button>
+<button onclick="tab('practice',this)">Практика</button>
+</nav>
+<main>
+<section id="rule" class="panel on">
+
+<h2 id="idea">Главная идея Present Perfect</h2>
+<div class="card">
+<p><b>Present Perfect связывает прошлое с настоящим.</b> Действие произошло раньше, но оно важно сейчас: мы видим его результат, говорим о жизненном опыте, изменениях или о состоянии, которое началось в прошлом и продолжается до сих пор.</p>
+<p>В отличие от Past Simple, в Present Perfect обычно неважно, <b>когда именно</b> произошло действие. Важно, что оно значит для настоящего момента.</p>
+<div class="line">
+<div style="background:#5F7284"><b>PAST</b>действие произошло</div><div class="ar">→</div>
+<div style="background:#c2185b"><b>NOW</b>есть связь с настоящим</div>
+</div>
+<div class="note"><b>Главный вопрос:</b> «Что изменилось / что важно сейчас?» или «Есть ли у человека такой опыт к настоящему моменту?»</div>
+</div>
+
+<h2>Как образуется</h2>
+<div class="card"><div class="big">have / has + V3</div><p class="ru" style="text-align:center">Have: I, you, we, they · Has: he, she, it</p></div>
+<table>
+<tr><th style="width:16%">Форма</th><th>Структура</th><th>Пример</th></tr>
+<tr><td class="l">+</td><td>have / has + V3</td><td>I <b>have finished</b>. — Я закончила.</td></tr>
+<tr><td class="l">−</td><td>have not / has not + V3</td><td>She <b>hasn't called</b>. — Она не позвонила.</td></tr>
+<tr><td class="l">?</td><td>Have / Has + подлежащее + V3?</td><td><b>Have</b> you <b>seen</b> it? — Ты это видела?</td></tr>
+<tr><td class="l">Wh-?</td><td>Вопросительное слово + have / has + подлежащее + V3?</td><td>What <b>have</b> you <b>done</b>? — Что ты сделала?</td></tr>
+</table>
+<div class="card">
+<p><b>Сокращения:</b> I have → I've · You have → You've · He has → He's · She has → She's · We have → We've · They have → They've · have not → haven't · has not → hasn't.</p>
+<p><b>Краткие ответы:</b> Have you finished? — Yes, I have. / No, I haven't. Has she arrived? — Yes, she has. / No, she hasn't.</p>
+<p><b>V3 — третья форма глагола.</b> У правильных глаголов обычно добавляем -ed: work – worked – worked. Неправильные формы нужно запоминать.</p>
+</div>
+<table>
+<tr><th>V1</th><th>V2</th><th>V3</th><th>Перевод</th></tr>
+<tr><td>be</td><td>was / were</td><td><b>been</b></td><td>быть</td></tr>
+<tr><td>go</td><td>went</td><td><b>gone</b></td><td>идти, ехать</td></tr>
+<tr><td>see</td><td>saw</td><td><b>seen</b></td><td>видеть</td></tr>
+<tr><td>do</td><td>did</td><td><b>done</b></td><td>делать</td></tr>
+<tr><td>eat</td><td>ate</td><td><b>eaten</b></td><td>есть</td></tr>
+<tr><td>write</td><td>wrote</td><td><b>written</b></td><td>писать</td></tr>
+<tr><td>take</td><td>took</td><td><b>taken</b></td><td>брать</td></tr>
+<tr><td>make</td><td>made</td><td><b>made</b></td><td>делать, создавать</td></tr>
+<tr><td>buy</td><td>bought</td><td><b>bought</b></td><td>покупать</td></tr>
+<tr><td>lose</td><td>lost</td><td><b>lost</b></td><td>терять</td></tr>
+<tr><td>break</td><td>broke</td><td><b>broken</b></td><td>ломать</td></tr>
+<tr><td>forget</td><td>forgot</td><td><b>forgotten</b></td><td>забывать</td></tr>
+<tr><td>know</td><td>knew</td><td><b>known</b></td><td>знать</td></tr>
+<tr><td>have</td><td>had</td><td><b>had</b></td><td>иметь</td></tr>
+<tr><td>find</td><td>found</td><td><b>found</b></td><td>находить</td></tr>
+<tr><td>meet</td><td>met</td><td><b>met</b></td><td>встречать</td></tr>
+</table>
+
+<h2 id="uses">Когда используем Present Perfect</h2>
+<div class="use">
+<h3>1. Есть результат в настоящем</h3>
+<p class="why">Действие произошло в прошлом, но его результат важен сейчас. Часто можно спросить: «И что теперь?»</p>
+<div class="ex">I've lost my keys.<span>Я потеряла ключи — и сейчас не могу их найти.</span></div>
+<div class="ex">She's broken her phone.<span>Она разбила телефон — и теперь он не работает.</span></div>
+<div class="ex">We've missed the bus.<span>Мы опоздали на автобус — и теперь не можем на него сесть.</span></div>
+<div class="ex">He's hurt his leg.<span>Он повредил ногу — и сейчас она болит.</span></div>
+<div class="ex">I've forgotten your address.<span>Я забыла твой адрес — и сейчас не помню его.</span></div>
+</div>
+<div class="use">
+<h3>2. Жизненный опыт</h3>
+<p class="why">Говорим о том, что человек когда-либо делал или не делал в своей жизни до настоящего момента. Точное время не называем.</p>
+<div class="ex">I've been to Spain twice.<span>Я дважды была в Испании.</span></div>
+<div class="ex">Have you ever ridden a horse?<span>Ты когда-нибудь каталась на лошади?</span></div>
+<div class="ex">I've never tried Indian food.<span>Я никогда не пробовала индийскую еду.</span></div>
+<div class="ex">She's met a lot of famous people.<span>Она встречала много известных людей.</span></div>
+<div class="ex">Have you ever travelled alone?<span>Ты когда-нибудь путешествовал один?</span></div>
+</div>
+<div class="use">
+<h3>3. Изменения, произошедшие к настоящему моменту</h3>
+<p class="why">Сравниваем прошлое и настоящее: что-то изменилось, улучшилось, стало другим.</p>
+<div class="ex">My English has improved.<span>Мой английский улучшился.</span></div>
+<div class="ex">You've changed a lot.<span>Ты сильно изменился.</span></div>
+<div class="ex">The weather has become colder.<span>Погода стала холоднее.</span></div>
+<div class="ex">Technology has developed rapidly.<span>Технологии быстро развились.</span></div>
+<div class="ex">I've become more confident.<span>Я стала увереннее в себе.</span></div>
+</div>
+<div class="use">
+<h3>4. Состояние началось в прошлом и продолжается сейчас</h3>
+<p class="why">Мы говорим о состоянии, которое началось раньше и всё ещё актуально. Здесь часто встречаются глаголы состояния (Stative Verbs), которые обычно не употребляются в Continuous. С ними используем Present Perfect Simple.</p>
+<div class="ex">We've known each other for ten years.<span>Мы знакомы десять лет — и до сих пор общаемся / знаем друг друга.</span></div>
+<div class="ex">He's had this car for three months.<span>Эта машина у него уже три месяца.</span></div>
+<div class="ex">I've loved this song since I was a child.<span>Я люблю эту песню с детства.</span></div>
+<div class="ex">I've believed in her since the beginning.<span>Я верю в неё с самого начала.</span></div>
+<div class="ex">I've lived here for five years.<span>Я живу здесь пять лет.</span></div>
+<div class="ex">She's worked here since 2020.<span>Она работает здесь с 2020 года.</span></div>
+<div class="note">Важно: с глаголами действия для акцента на продолжающемся процессе часто выбирают Present Perfect Continuous: <i>I've been working here for five years.</i> Но Present Perfect тоже возможен: <i>I've worked here for five years.</i> А с глаголами состояния, например <i>know, love, believe, own</i>, обычно нужен Present Perfect: <i>I've known her for years</i>, а не <i>I've been knowing her</i>.</div>
+<a class="jump" href="#ppc">↓ Перейти к подробному сравнению с Present Perfect Continuous</a>
+</div>
+<div class="use">
+<h3>5. Недавно завершённое действие</h3>
+<p class="why">Сообщаем, что действие только что произошло, уже завершилось или ещё не произошло к настоящему моменту.</p>
+<div class="ex">I've just arrived.<span>Я только что приехала.</span></div>
+<div class="ex">She's already finished her homework.<span>Она уже закончила домашнюю работу.</span></div>
+<div class="ex">Have you eaten yet?<span>Ты уже поел?</span></div>
+<div class="ex">I haven't called him yet.<span>Я ему ещё не позвонила.</span></div>
+<p class="ru"><b>Just</b> — только что · <b>already</b> — уже · <b>yet</b> — уже (в вопросах) / ещё (в отрицаниях).</p>
+</div>
+<div class="use">
+<h3>6. Действия в незавершённом периоде времени</h3>
+<p class="why">Период ещё не закончился: today, this week, this month, this year. Поэтому действие рассматривается как часть периода, который продолжается сейчас.</p>
+<div class="ex">I've had three meetings today.<span>У меня сегодня было три встречи. (День ещё продолжается.)</span></div>
+<div class="ex">She's called me twice this week.<span>Она звонила мне дважды на этой неделе.</span></div>
+<div class="ex">We've spent a lot of money this month.<span>Мы потратили много денег в этом месяце.</span></div>
+</div>
+
+<h2>Маркеры Present Perfect</h2>
+<div class="mk">
+<div><b>ever</b> — когда-либо<br>Have you ever been to Italy?</div>
+<div><b>never</b> — никогда<br>I've never tried it.</div>
+<div><b>just</b> — только что<br>I've just arrived.</div>
+<div><b>already</b> — уже<br>She's already left.</div>
+<div><b>yet</b> — уже / ещё<br>Have you called yet? I haven't called yet.</div>
+<div><b>for</b> — в течение (период)<br>I've known him for years.</div>
+<div><b>since</b> — с (точка начала)<br>She's lived here since 2020.</div>
+<div><b>so far</b> — пока что, на данный момент<br>We've done a lot so far.</div>
+<div><b>recently / lately</b> — недавно / в последнее время<br>I've been very busy lately.</div>
+<div><b>today / this week</b> — незавершённый период<br>I've seen her twice this week.</div>
+</div>
+<div class="card">
+<p><b>For или since?</b></p>
+<p><b>For</b> + продолжительность: for two days, for a year, for a long time.</p>
+<p><b>Since</b> + момент начала: since Monday, since 2020, since I was a child.</p>
+</div>
+
+<h2 id="past-simple">Present Perfect или Past Simple?</h2>
+<div class="card">
+<p><b>Past Simple</b> — рассказываем о событии как о факте в завершённом прошлом. Часто важно или известно, когда это произошло.</p>
+<p><b>Present Perfect</b> — связываем прошлое с настоящим: важен результат, опыт или актуальность сейчас, а не конкретное завершённое время.</p>
+</div>
+<div class="pair">
+<div class="s"><small>Past Simple</small><b class="ps">I lost my keys yesterday.</b><br><span class="ru">Я потеряла ключи вчера. Мы рассказываем о прошлом событии; позже я их нашла.</span></div>
+<div class="p"><small>Present Perfect</small><b class="pf">I've lost my keys.</b><br><span class="ru">Я потеряла ключи — и сейчас не могу их найти. Результат важен сейчас.</span></div>
+</div>
+<div class="pair">
+<div class="s"><small>Past Simple</small><b class="ps">I visited Paris in 2020.</b><br><span class="ru">Я была в Париже в 2020 году. Указано конкретное законченное время.</span></div>
+<div class="p"><small>Present Perfect</small><b class="pf">I've visited Paris.</b><br><span class="ru">Я бывала в Париже. Говорю о своём жизненном опыте, без указания когда.</span></div>
+</div>
+<div class="pair">
+<div class="s"><small>Past Simple</small><b class="ps">She finished her work two hours ago.</b><br><span class="ru">Она закончила работу два часа назад.</span></div>
+<div class="p"><small>Present Perfect</small><b class="pf">She's just finished her work.</b><br><span class="ru">Она только что закончила работу; это актуально сейчас.</span></div>
+</div>
+<div class="pair">
+<div class="s"><small>Past Simple</small><b class="ps">He lived in London for five years.</b><br><span class="ru">Он прожил в Лондоне пять лет (период уже завершён).</span></div>
+<div class="p"><small>Present Perfect</small><b class="pf">He's lived in London for five years.</b><br><span class="ru">Он живёт в Лондоне пять лет (и всё ещё там живёт).</span></div>
+</div>
+<div class="note"><b>Время-маркеры завершённого прошлого:</b> yesterday, last week / month / year, two days ago, in 2019. С ними обычно используем Past Simple, а не Present Perfect.</div>
+<div class="note"><b>Незавершённые периоды:</b> today, this week, this month, this year могут употребляться с Present Perfect, если период ещё продолжается и мы рассматриваем его связь с настоящим.</div>
+<div class="note"><b>Нюанс с just:</b> в британском английском часто говорят <i>I've just arrived</i>; в американском английском также очень естественно <i>I just arrived</i>. Поэтому just — не исключительно маркер Present Perfect.</div>
+
+<h2 id="ppc">Present Perfect или Present Perfect Continuous?</h2>
+<div class="card">
+<p>Оба времени могут связывать прошлое с настоящим, но фокус у них разный.</p>
+<p><b>Present Perfect Simple</b> чаще подчёркивает результат, факт, опыт, количество или состояние.</p>
+<p><b>Present Perfect Continuous</b> подчёркивает процесс или длительность действия: чем человек занимался и как долго.</p>
+</div>
+<div class="pair">
+<div class="p"><small>Present Perfect — результат</small><b class="pf">I've cleaned the house.</b><br><span class="ru">Я убрала дом. Важен результат: дом чистый.</span></div>
+<div class="s"><small>Present Perfect Continuous — процесс</small><b class="ps">I've been cleaning the house.</b><br><span class="ru">Я убиралась в доме. Акцент на процессе; возможно, я ещё не закончила.</span></div>
+</div>
+<div class="pair">
+<div class="p"><small>Present Perfect — количество / результат</small><b class="pf">She's written three emails.</b><br><span class="ru">Она написала три письма. Важен результат и количество.</span></div>
+<div class="s"><small>Present Perfect Continuous — длительность</small><b class="ps">She's been writing emails for two hours.</b><br><span class="ru">Она пишет письма уже два часа. Важен процесс и его длительность.</span></div>
+</div>
+<div class="pair">
+<div class="p"><small>Present Perfect — факт / период работы</small><b class="pf">I've worked here for five years.</b><br><span class="ru">Я работаю здесь пять лет. Подчёркиваем факт или стаж.</span></div>
+<div class="s"><small>Present Perfect Continuous — продолжающийся процесс</small><b class="ps">I've been working here for five years.</b><br><span class="ru">Я работаю здесь уже пять лет. Сильнее подчёркиваем продолжающийся процесс.</span></div>
+</div>
+<div class="note"><b>Оба варианта могут быть правильными.</b> Например, <i>I've lived here for five years</i> и <i>I've been living here for five years</i> — оба варианта возможны. Разница зависит от того, хотим ли мы представить это как факт/состояние или подчеркнуть длительность процесса.</div>
+<h3>Глаголы состояния (Stative Verbs)</h3>
+<div class="card">
+<p>Некоторые глаголы обычно не употребляются в Continuous, когда описывают состояние, а не действие. Поэтому, даже если состояние началось в прошлом и продолжается сейчас, мы используем Present Perfect Simple.</p>
+<p><b>know</b> — знать · <b>believe</b> — верить · <b>understand</b> — понимать · <b>love / hate</b> — любить / ненавидеть · <b>want / need</b> — хотеть / нуждаться · <b>own</b> — владеть · <b>belong</b> — принадлежать · <b>remember</b> — помнить · <b>have</b> — иметь (обладание).</p>
+<div class="ex">I've known her for ten years.<span>Я знаю её десять лет. Не: I've been knowing her.</span></div>
+<div class="ex">We've owned this house since 2015.<span>Мы владеем этим домом с 2015 года.</span></div>
+<div class="ex">She's had this car for two years.<span>Эта машина у неё уже два года.</span></div>
+<div class="ex">I've loved this band since I was a teenager.<span>Я люблю эту группу с подросткового возраста.</span></div>
+<div class="ex">I've believed in him from the beginning.<span>Я верю в него с самого начала.</span></div>
+</div>
+<a class="back" href="#uses">↑ Вернуться к разделу «Когда используем Present Perfect»</a>
+
+<h2>Типичные ошибки</h2>
+<div class="mis">
+<div class="x">❌ I have seen him yesterday.</div><div class="v">✅ I saw him yesterday.<br><span class="ru">С yesterday нужен Past Simple.</span></div>
+<div class="x">❌ She have finished.</div><div class="v">✅ She has finished.<br><span class="ru">С he / she / it используем has.</span></div>
+<div class="x">❌ I have went there.</div><div class="v">✅ I have gone there.<br><span class="ru">После have / has нужна третья форма V3.</span></div>
+<div class="x">❌ Did you ever been there?</div><div class="v">✅ Have you ever been there?<br><span class="ru">Вопрос в Present Perfect: Have + subject + V3.</span></div>
+<div class="x">❌ I've been knowing her for years.</div><div class="v">✅ I've known her for years.<br><span class="ru">Know — глагол состояния.</span></div>
+<div class="x">❌ I live here since 2020.</div><div class="v">✅ I've lived here since 2020.<br><span class="ru">Состояние началось раньше и продолжается сейчас.</span></div>
+</div>
+</section>
+
+<section id="practice" class="panel">
+<h2>Task 1. Put the verb into Present Perfect</h2>
+<div class="card"><ol id="e1"></ol></div>
+<details><summary>Answers</summary><p id="a1"></p></details>
+
+<h2>Task 2. Present Perfect or Past Simple?</h2>
+<p class="ru">Выбери форму, которая подходит по смыслу.</p>
+<div class="card"><ol id="e2"></ol></div>
+<details><summary>Answers</summary><p id="a2"></p></details>
+
+<h2>Task 3. Present Perfect or Present Perfect Continuous?</h2>
+<p class="ru">Обрати внимание на результат, процесс и глаголы состояния.</p>
+<div class="card"><ol id="e3"></ol></div>
+<details><summary>Answers</summary><p id="a3"></p></details>
+
+<h2>Task 4. Find and correct the mistake</h2>
+<div class="card"><ol id="e4"></ol></div>
+<details><summary>Answers</summary><ol id="a4"></ol></details>
+
+<h2>Task 5. Translate into English</h2>
+<p class="ru">Переведи предложения, используя подсказку в скобках.</p>
+<div class="card"><ol id="e5"></ol></div>
+<details><summary>Suggested answers</summary><ol id="a5"></ol></details>
+
+<h2>Task 6. Speaking</h2>
+<div class="card"><ol id="e6"></ol></div>
+</section>
+<footer>voronovaschool</footer>
+</main>
+<script>
+function tab(id,b){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
+document.getElementById('e1').innerHTML=li([
+"I ___ (lose) my phone. I can't find it anywhere.",
+"She ___ already ___ (finish) her homework.",
+"We ___ never ___ (try) Indian food.",
+"___ you ever ___ (ride) a horse?",
+"My English ___ (improve) a lot this year.",
+"He ___ (know) her since they were children.",
+"They ___ (not / arrive) yet.",
+"I ___ just ___ (get) home.",
+"How long ___ you ___ (live) here?",
+"She ___ (have) this car for three years."
+]);
+document.getElementById('a1').innerHTML="1 have lost · 2 has already finished · 3 have never tried · 4 Have … ridden · 5 has improved · 6 has known · 7 haven't arrived · 8 have just got / gotten · 9 have … lived · 10 has had";
+document.getElementById('e2').innerHTML=li([
+"I (have visited / visited) Rome in 2022.",
+"She (has lost / lost) her keys, so she can't open the door.",
+"We (have had / had) three meetings today.",
+"He (has called / called) me an hour ago.",
+"(Have you ever tried / Did you ever try) sushi?",
+"I (have known / knew) her since 2018.",
+"They (have moved / moved) here last month.",
+"Sorry, I'm late. (Have you waited / Did you wait) long?"
+]);
+document.getElementById('a2').innerHTML="1 visited · 2 has lost · 3 have had · 4 called · 5 Have you ever tried · 6 have known · 7 moved · 8 Have you waited (возможен Did you wait в зависимости от контекста)";
+document.getElementById('e3').innerHTML=li([
+"I ___ (clean) the kitchen. Look, it's spotless!",
+"I ___ (clean) the kitchen for two hours, and I'm still not finished.",
+"She ___ (write) five emails so far.",
+"She ___ (write) emails all morning.",
+"We ___ (know) each other for ages.",
+"How long ___ you ___ (wait) here?",
+"He ___ (work) at this company since 2021. (нейтральный факт о стаже)",
+"Your eyes are red. ___ you ___ (cry)?"
+]);
+document.getElementById('a3').innerHTML="1 have cleaned · 2 have been cleaning · 3 has written · 4 has been writing · 5 have known · 6 have you been waiting · 7 has worked / has been working (оба варианта возможны, разный фокус) · 8 have you been crying";
+document.getElementById('e4').innerHTML=li([
+"I have seen him yesterday.",
+"She have already finished the report.",
+"Have you ever went abroad?",
+"I am living here since 2020.",
+"I have been knowing him for ten years.",
+"He has wrote three emails today.",
+"We didn't finish the project yet.",
+"Did you ever try Indian food?"
+]);
+document.getElementById('a4').innerHTML=li([
+"I <b>saw</b> him yesterday.",
+"She <b>has</b> already finished the report.",
+"Have you ever <b>been</b> abroad?",
+"I <b>have lived</b> here since 2020. / I've been living here since 2020.",
+"I <b>have known</b> him for ten years.",
+"He has <b>written</b> three emails today.",
+"We <b>haven't finished</b> the project yet.",
+"<b>Have</b> you ever <b>tried</b> Indian food?"
+]);
+document.getElementById('e5').innerHTML=li([
+"Я потеряла ключи и сейчас не могу их найти. <span class=hint>(lose)</span>",
+"Ты когда-нибудь была в Испании? <span class=hint>(ever)</span>",
+"Она работает здесь с 2020 года. <span class=hint>(since)</span>",
+"Мы ещё не закончили проект. <span class=hint>(yet)</span>",
+"Я знаю её десять лет. <span class=hint>(know / for)</span>",
+"Он только что приехал. <span class=hint>(just / arrive)</span>",
+"Я была в Париже в 2019 году. <span class=hint>(in 2019)</span>",
+"Мой английский значительно улучшился. <span class=hint>(improve)</span>",
+"Она написала три письма сегодня. <span class=hint>(three emails / today)</span>",
+"Я убиралась два часа и всё ещё не закончила. <span class=hint>(clean / for two hours)</span>"
+]);
+document.getElementById('a5').innerHTML=li([
+"I've lost my keys, so I can't find them now.",
+"Have you ever been to Spain?",
+"She's worked here since 2020. / She's been working here since 2020.",
+"We haven't finished the project yet.",
+"I've known her for ten years.",
+"He's just arrived.",
+"I visited Paris in 2019.",
+"My English has improved a lot.",
+"She's written three emails today.",
+"I've been cleaning for two hours and I still haven't finished."
+]);
+document.getElementById('e6').innerHTML=li([
+"Have you ever travelled alone? Where did you go?",
+"What's the most interesting place you've ever visited?",
+"Have you ever lost something important? What happened?",
+"What new things have you learned recently?",
+"How long have you lived in your current home?",
+"How long have you known your best friend?",
+"What have you done today?",
+"Have you watched any good films recently?",
+"What have you been doing a lot lately?",
+"Is there anything you've been trying to improve recently?"
+]);
+</script>
+</body>
+</html>
