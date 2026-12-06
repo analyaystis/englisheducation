@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantifiers: some, any, much, many, a lot of, (a) few, (a) little</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--m:#4A1A26;--m2:#7A2E40;--g:#5F7284;--bg:#F1E9DB;--card:#FBF7EF;--ink:#2B1F22;--line:#DCE3E8;--pf:#c2185b;--ps:#1d6fa5;--ok:#2f7d5b;--bad:#b3362f;color-scheme:light}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif;padding-bottom:45px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0;line-height:1.15}
+header{background:var(--m);color:#F1E9DB;text-align:center;padding:36px 20px 17px}
+header h1{font-size:clamp(30px,6.5vw,48px)}header p{margin:8px 0 0;color:#d9c3b3}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:var(--m);padding:0 16px 18px}
+nav button{font:800 14px Manrope,sans-serif;border:1.5px solid #F1E9DB;background:transparent;color:#F1E9DB;padding:9px 20px;border-radius:999px;cursor:pointer}
+nav button.on{background:#F1E9DB;color:var(--m)}
+main{max-width:900px;margin:0 auto;padding:0 18px}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:clamp(26px,5vw,35px);color:var(--m2);margin:38px 0 13px;border-bottom:2px solid var(--m2);padding-bottom:7px;scroll-margin-top:16px}
+h3{font-size:24px;color:var(--m2);margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:13px}
+.card>p{margin:5px 0}
+.use{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--pf);border-radius:14px;padding:14px 18px;margin-bottom:13px}
+.use h3{color:var(--pf)}
+.use.alt{border-left-color:var(--ps)}
+.use.alt h3{color:var(--ps)}
+.why{color:var(--g);font-size:14px;margin:0 0 8px}
+.ex{margin:8px 0}.ex b,.pf{color:var(--pf);font-weight:800}.ex span{display:block;color:var(--g);font-size:14px}
+.ps{color:var(--ps);font-weight:800}.ru{color:var(--g);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);margin:8px 0 16px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--m);color:#F1E9DB}
+td.l{background:#e8dfcd;font-weight:800}
+.line{display:flex;align-items:stretch;gap:7px;margin:14px 0}
+.line div{flex:1;border-radius:11px;padding:11px;color:#fff;text-align:center;font-size:14px}
+.line b{display:block;font:700 20px 'Cormorant Garamond',serif}
+.line .ar{flex:none;background:none;color:var(--m2);font-size:24px;padding:0;align-self:center}
+.mk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mk div{background:var(--card);border:1px solid var(--line);border-left:7px solid var(--m2);border-radius:10px;padding:11px 14px;font-size:14px}
+.mk b{color:var(--m2);font-size:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pair>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pair .s{border-top:5px solid var(--ps)}.pair .p{border-top:5px solid var(--pf)}
+.pair small{display:block;font-weight:800;color:var(--g);margin-bottom:4px;text-transform:uppercase;font-size:11px;letter-spacing:.7px}
+.note{background:#eee3d7;border-left:6px solid var(--m2);padding:12px 15px;border-radius:10px;margin:12px 0}
+.jump-bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.jump-bar a{background:var(--card);border:1px solid var(--line);color:var(--m2);font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;text-decoration:none}
+.jump-bar a:hover{background:var(--m2);color:#F1E9DB}
+.mis{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mis div{border-radius:10px;padding:10px 13px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.mis .x{border-left:6px solid var(--bad)}.mis .v{border-left:6px solid var(--ok)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 15px;margin:9px 0 15px}
+summary{cursor:pointer;font-weight:800;color:var(--m2)}
+ol{padding-left:22px;margin:0}li{margin-bottom:12px}
+.hint{color:var(--g);font-size:13px}
+.badge{display:inline-block;background:#e8dfcd;color:var(--m);font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;margin-right:4px}
+footer{text-align:center;margin-top:42px;font:600 24px 'Cormorant Garamond',serif;color:var(--g)}
+@media(max-width:620px){.mis,.pair,.mk{grid-template-columns:1fr}.line{flex-direction:column}.line .ar{transform:rotate(90deg);align-self:center}.card{padding:13px}.use{padding:12px 14px}table{font-size:13px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Quantifiers</h1>
+<p>some · any · a lot of · much · many · a few · a little · few · little</p>
+</header>
+<nav>
+<button class="on" onclick="tab('rule',this)">Правило</button>
+<button onclick="tab('practice',this)">Практика</button>
+</nav>
+<main>
+<section id="rule" class="panel on">
+
+<div class="jump-bar">
+<a href="#step1">1. Исчисляемые и неисчисляемые</a>
+<a href="#map">2. Сводная карта</a>
+<a href="#some-any">3. Some и Any + исключения</a>
+<a href="#big">4. A lot of, Much, Many</a>
+<a href="#small">5. A few / Few и A little / Little</a>
+<a href="#mistakes">6. Типичные ошибки</a>
+</div>
+
+<h2 id="step1">Шаг 1. С чего всё начинается: можно ли это посчитать?</h2>
+<div class="card">
+<p>Выбор слова количества в английском зависит от двух вещей: <b>типа существительного</b> (исчисляемое или неисчисляемое) и <b>типа предложения</b> (+ / − / ?).</p>
+<div class="line">
+<div style="background:#1d6fa5"><b>COUNTABLE (исчисляемые)</b>1, 2, 3... есть мн. число</div><div class="ar">+</div>
+<div style="background:#c2185b"><b>UNCOUNTABLE (неисчисляемые)</b>жидкости, абстракции, собирательные</div>
+</div>
+</div>
+
+<div class="pair">
+<div class="s">
+<small>Исчисляемые (Countable)</small>
+<p>То, что можно посчитать поштучно: <i>an idea — two ideas, a meeting — five meetings, a task — many tasks</i>.</p>
+<p><b>Важно:</b> после quantifiers исчисляемые существительные почти всегда стоят во <b>множественном числе</b> (<i>many friends, a few options, some emails</i>).</p>
+</div>
+<div class="p">
+<small>Неисчисляемые (Uncountable)</small>
+<p>Не имеют множественного числа и употребляются с глаголом в <b>единственном числе</b> (<i>Information <b>is</b> useful</i>).</p>
+<p><b>Коварные неисчисляемые (ловушки для русскоговорящих):</b><br>
+<b>advice</b> (советы), <b>information</b> (информация), <b>news</b> (новости), <b>money</b> (деньги), <b>time</b> (время), <b>work</b> (работа), <b>progress</b> (прогресс), <b>experience</b> (опыт), <b>knowledge</b> (знания), <b>research</b> (исследования), <b>luggage / baggage</b> (багаж), <b>furniture</b> (мебель), <b>traffic</b> (пробки), <b>equipment</b> (оборудование), <b>accommodation</b> (жильё).</p>
+</div>
+</div>
+
+<div class="note"><b>Слова-хамелеоны (меняют смысл):</b><br>
+• <b>coffee / tea / water</b>: неисчисляемое вещество (<i>some coffee</i> — немного кофе), но исчисляемая порция в кафе (<i>two coffees, please</i> — два кофе).<br>
+• <b>time</b>: время вообще — неисч. (<i>How much time do we have?</i>), разы — исч. (<i>I've been there many times</i>).<br>
+• <b>experience</b>: жизненный/рабочий опыт — неисч. (<i>She has a lot of experience</i>), отдельное впечатление/случай — исч. (<i>It was an unforgettable experience</i>).<br>
+• <b>paper</b>: бумага как материал — неисч. (<i>some paper</i>), газета или научная статья — исч. (<i>a few papers</i>).<br>
+• <b>room</b>: свободное место/пространство — неисч. (<i>There isn't much room left</i>), комната — исч. (<i>two rooms</i>).</div>
+
+<h2 id="map">Шаг 2. Сводная таблица-шпаргалка</h2>
+<table>
+<tr><th style="width:20%">Слово</th><th>С чем дружит</th><th>Где ставим</th><th>Оттенок смысла</th></tr>
+<tr><td class="l">some</td><td>Исч. мн. ч. + Неисч.</td><td><b>+</b> (и <b>?</b> просьбы/предложения)</td><td>Некоторое количество / «артикль»</td></tr>
+<tr><td class="l">any</td><td>Исч. мн. ч. + Неисч.</td><td><b>−</b> и <b>?</b> (и <b>+</b> в значении «любой»)</td><td>Нисколько / сколько-нибудь / «артикль»</td></tr>
+<tr><td class="l">a lot of / lots of</td><td>Исч. мн. ч. + Неисч.</td><td><b>+</b> (и <b>− / ?</b> в живой речи)</td><td>Много (нейтрально, универсально)</td></tr>
+<tr><td class="l">many</td><td>Только исч. мн. ч.</td><td><b>−</b>, <b>?</b> (и <b>+</b> в формальной речи)</td><td>Много (штук)</td></tr>
+<tr><td class="l">much</td><td>Только неисч.</td><td><b>−</b>, <b>?</b> (редко в <b>+</b> без <i>so/too/very</i>)</td><td>Много (объёма)</td></tr>
+<tr><td class="l">a few</td><td>Только исч. мн. ч.</td><td><b>+</b>, <b>?</b></td><td>Несколько, немного, <b>но достаточно</b> 😊</td></tr>
+<tr><td class="l">few</td><td>Только исч. мн. ч.</td><td><b>+</b></td><td>Мало, <b>недостаточно</b> 😕</td></tr>
+<tr><td class="l">a little</td><td>Только неисч.</td><td><b>+</b>, <b>?</b></td><td>Немного, <b>но достаточно</b> 😊</td></tr>
+<tr><td class="l">little</td><td>Только неисч.</td><td><b>+</b></td><td>Мало, <b>недостаточно</b> 😕</td></tr>
+</table>
+
+<h2 id="some-any">Шаг 3. Some и Any: скрытый «артикль» и все исключения</h2>
+
+<div class="card">
+<h3>Главный секрет: why we don't translate them</h3>
+<p>На русском мы часто вообще <b>не переводим</b> <i>some</i> и <i>any</i> словами «несколько» или «немного». В английском языке у существительных во множественном числе (<i>emails</i>) и у неисчисляемых (<i>water, advice</i>) <b>не бывает неопределённого артикля a/an</b>.</p>
+<p>Поэтому <b>some</b> (в утверждениях) и <b>any</b> (в отрицаниях и вопросах) работают как <b>«заместители артикля a/an»</b> — они просто показывают неопределённое, неточное количество.</p>
+<div class="ex">I bought <b>some</b> apples and <b>some</b> milk.<span>Я купила яблоки и молоко. (Мы не говорим «несколько яблок и немного молока» — это просто базовый набор продуктов.)</span></div>
+<div class="ex">Do you have <b>any</b> questions?<span>У вас есть вопросы? (Просто «вопросы», а не «какие-нибудь вопросы».)</span></div>
+<div class="ex">We don't have <b>any</b> time left.<span>У нас не осталось времени.</span></div>
+</div>
+
+<div class="use">
+<h3>SOME — базовое правило и 3 важных исключения</h3>
+<p class="why"><b>База:</b> утвердительные предложения (+) с исчисляемыми во мн. ч. и неисчисляемыми. Но в живом языке <i>some</i> регулярно появляется в вопросах и даже с единственным числом!</p>
+
+<div class="ex"><b>Исключение 1. Просьба (Request) — когда вы ждёте «да»:</b><br>
+Could you send me <b>some</b> details about the course?<span>Не могли бы вы прислать мне подробности о курсе?</span></div>
+
+<div class="ex"><b>Исключение 2. Предложение / угощение (Offer):</b><br>
+Would you like <b>some</b> sparkling water?<span>Хотите газированной воды?</span></div>
+
+<div class="ex"><b>Исключение 3. Вопрос-уточнение / предположение (вы уверены, что ответ положительный):</b><br>
+Did you buy <b>some</b> groceries on your way home?<span>Ты ведь купил продукты по дороге домой? (Я видела пакеты / мы договаривались.)</span></div>
+
+<div class="ex"><b>Бонус-исключение (уровень B2+): some + исчисляемое в ЕД. числе = «какой-то (неизвестный)»:</b><br>
+<b>Some</b> guy called you ten minutes ago, but he didn't leave his name.<span>Какой-то парень звонил тебе 10 минут назад, но не представился.</span></div>
+</div>
+
+<div class="use alt">
+<h3>ANY — базовое правило и 4 важных исключения</h3>
+<p class="why"><b>База:</b> отрицания (−) и обычные информационные вопросы (?), когда мы реально не знаем, есть ли предмет/явление.</p>
+
+<div class="ex"><b>Исключение 1. Утверждение (+) в значении «любой, какой угодно, без разницы какой» (even with singular!):</b><br>
+You can call me at <b>any</b> time. / <b>Any</b> day next week works for me.<span>Можешь позвонить мне в любое время. / Мне подойдёт любой день на следующей неделе.</span></div>
+
+<div class="ex"><b>Исключение 2. Скрытое отрицание — слова со смыслом «почти нет / без / редко»:</b><br>
+<i>hardly, barely, scarcely, never, without, refuse, avoid, impossible</i> уже несут отрицание, поэтому после них ставим <b>any</b>, а не <i>some</i>:<br>
+She left the office without <b>any</b> explanation. / There is hardly <b>any</b> sugar left.<span>Она ушла из офиса без каких-либо объяснений. / Сахара почти не осталось.</span></div>
+
+<div class="ex"><b>Исключение 3. Условные предложения с IF:</b><br>
+If you have <b>any</b> doubts, let me know before Friday.<span>Если у тебя возникнут какие-либо сомнения, дай мне знать до пятницы.</span></div>
+
+<div class="ex"><b>Исключение 4. Отрицательные слова nobody / nothing / nowhere:</b><br>
+В английском только <b>одно</b> отрицание в предложении:<br>
+I didn't see <b>anybody</b> there. = I saw <b>nobody</b> there.<span>Я никого там не видела. (Нельзя: <s>I didn't see nobody</s>.)</span></div>
+</div>
+
+<h2 id="big">Шаг 4. Большое количество: a lot of, much, many</h2>
+
+<div class="mk">
+<div><b>a lot of / lots of</b><br>Универсальный лидер в <b>утверждениях (+)</b> для любых существительных.<br><i>She has <b>a lot of</b> patience and <b>a lot of</b> clients.</i><br><span class="ru">В конце предложения без существительного <i>of</i> отпадает: <i>I travel <b>a lot</b>.</i></span></div>
+<div><b>many</b><br>Для <b>исчисляемых мн. ч.</b> в вопросах, отрицаниях и более формальных текстах.<br><i>How <b>many</b> languages do you speak?</i><br><i>There aren't <b>many</b> flights today.</i></div>
+<div><b>much</b><br>Для <b>неисчисляемых</b> в вопросах и отрицаниях.<br><i>How <b>much</b> luggage are you taking?</i><br><i>I don't have <b>much</b> free time this week.</i></div>
+<div><b>so / too / very + much / many</b><br>В <b>утверждениях (+)</b> <i>much</i> звучит неестественно само по себе, но отлично работает со словами <i>so, too, very, as</i>:<br><i>There is <b>too much</b> noise here!</i> (Но не: <s>I have much money</s> → лучше <i>a lot of money</i>.)</div>
+</div>
+
+<div class="note"><b>Разговорный нюанс для взрослых:</b> в повседневной речи носители спокойно используют <b>a lot of</b> и в вопросах, и в отрицаниях (<i>Do you have a lot of work today?</i>), а вот <b>much</b> в обычном утверждении без <i>too/so</i> (<i><s>We have much work</s></i>) сразу выдаёт учебниковый перевод с русского.</div>
+
+<h2 id="small">Шаг 5. Маленькое количество: a few / few и a little / little</h2>
+<div class="card">
+<p>Здесь важны два фильтра: <b>можно ли посчитать</b> (few vs little) и <b>наше отношение к количеству</b> — хватает нам этого или нет (артикль <b>a</b> = позитив/достаточно; без <b>a</b> = негатив/маловато).</p>
+</div>
+
+<div class="pair">
+<div class="p">
+<small>A FEW — исчисляемые (есть артикль = позитив 👍)</small>
+<b class="pf">Несколько, немного, но достаточно</b>
+<div class="ex">I have <b>a few</b> good friends in London, so I won't feel lonely.<span>У меня есть несколько хороших друзей в Лондоне, так что одиноко мне не будет.</span></div>
+<div class="ex">Let's take <b>a few</b> minutes to discuss the details.<span>Давай уделим несколько минут обсуждению деталей.</span></div>
+</div>
+<div class="s">
+<small>FEW — исчисляемые (нет артикля = дефицит 👎)</small>
+<b class="ps">Мало, недостаточно, почти нет</b>
+<div class="ex">He has <b>few</b> close friends, so he often feels isolated.<span>У него мало близких друзей, поэтому он часто чувствует себя одиноким.</span></div>
+<div class="ex"><b>Few</b> people understand how complex this system really is.<span>Мало кто понимает, насколько сложна эта система на самом деле.</span></div>
+</div>
+</div>
+
+<div class="pair">
+<div class="p">
+<small>A LITTLE — неисчисляемые (есть артикль = позитив 👍)</small>
+<b class="pf">Немного, чуть-чуть, но достаточно</b>
+<div class="ex">We still have <b>a little</b> time before boarding — let's grab a coffee.<span>У нас ещё есть немного времени до посадки — давай возьмём кофе.</span></div>
+<div class="ex">With <b>a little</b> luck, we'll finish the project by Friday.<span>Если немного повезёт, мы закончим проект к пятнице.</span></div>
+</div>
+<div class="s">
+<small>LITTLE — неисчисляемые (нет артикля = дефицит 👎)</small>
+<b class="ps">Мало, недостаточно, почти нет</b>
+<div class="ex">Hurry up! We have <b>little</b> time left before the train leaves.<span>Поторопись! У нас осталось мало времени до отправления поезда.</span></div>
+<div class="ex">There is <b>little</b> hope that they will change their decision.<span>Мало надежды на то, что они изменят своё решение.</span></div>
+</div>
+</div>
+
+<div class="note"><b>Лайфхак с ONLY:</b> после слова <b>only</b> всегда ставим вариант с артиклем — <b>only a few</b> / <b>only a little</b> (<i>Only a few seats are left</i> — Осталось всего несколько мест). А если хотим усилить дефицит, используем <b>very few</b> / <b>very little</b> (<i>Very little progress has been made</i>).</div>
+
+<h2 id="mistakes">Шаг 6. Типичные ошибки</h2>
+<div class="mis">
+<div class="x">❌ She gave me some good advices.</div><div class="v">✅ She gave me <b>some good advice</b>.<br><span class="ru">Advice — неисчисляемое, у него нет формы -s.</span></div>
+<div class="x">❌ How many money do you need?</div><div class="v">✅ How <b>much</b> money do you need?<br><span class="ru">Money — неисчисляемое (считаем купюры/доллары, но не само слово money).</span></div>
+<div class="x">❌ Would you like any tea?</div><div class="v">✅ Would you like <b>some</b> tea?<br><span class="ru">В предложениях и угощениях используем some.</span></div>
+<div class="x">❌ I have much friends in my city.</div><div class="v">✅ I have <b>a lot of / many</b> friends in my city.<br><span class="ru">Friends — исчисляемое мн. ч., much не подходит.</span></div>
+<div class="x">❌ We have a little time, so we'll miss the flight!</div><div class="v">✅ We have <b>little</b> time, so we'll miss the flight!<br><span class="ru">Контекст негативный (опоздаем) → нужно little без артикля.</span></div>
+<div class="x">❌ He left without some warning.</div><div class="v">✅ He left without <b>any</b> warning.<br><span class="ru">Without уже несёт отрицание → ставим any.</span></div>
+</div>
+</section>
+
+<section id="practice" class="panel">
+<h2>Task 1. Countable or Uncountable? Choose the right option</h2>
+<p class="ru">Выбери правильный вариант, ориентируясь на тип существительного и тип предложения.</p>
+<div class="card"><ol id="e1"></ol></div>
+<details><summary>Answers</summary><p id="a1"></p></details>
+
+<h2>Task 2. Some or Any? (Внимание на исключения!)</h2>
+<p class="ru">Вставь <b>some</b> или <b>any</b>. Подумай, где вопрос — это просьба/предложение, а где в утверждении спрятан смысл «любой» или скрытое отрицание.</p>
+<div class="card"><ol id="e2"></ol></div>
+<details><summary>Answers & explanations</summary><ol id="a2"></ol></details>
+
+<h2>Task 3. A few / Few / A little / Little</h2>
+<p class="ru">Внимательно прочитай вторую часть предложения: хватает ресурсов или их критически не хватает?</p>
+<div class="card"><ol id="e3"></ol></div>
+<details><summary>Answers & explanations</summary><ol id="a3"></ol></details>
+
+<h2>Task 4. Find and correct the mistake</h2>
+<p class="ru">В каждом предложении есть одна грамматическая или смысловая ошибка.</p>
+<div class="card"><ol id="e4"></ol></div>
+<details><summary>Answers</summary><ol id="a4"></ol></details>
+
+<h2>Task 5. Translate into English</h2>
+<p class="ru">Переведи на английский, используя подсказки в скобках. Обращай внимание на случаи, где русское слово вообще не нужно переводить дословно.</p>
+<div class="card"><ol id="e5"></ol></div>
+<details><summary>Suggested answers</summary><ol id="a5"></ol></details>
+
+<h2>Task 6. Speaking & Discussion</h2>
+<p class="ru">Ответь на вопросы развёрнуто, стараясь использовать слова из сегодняшней темы.</p>
+<div class="card"><ol id="e6"></ol></div>
+</section>
+<footer>voronovaschool</footer>
+</main>
+<script>
+function tab(id,b){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
+
+document.getElementById('e1').innerHTML=li([
+"How (much / many) luggage are you allowed to take on board?",
+"We don't have (much / many) time before the meeting starts.",
+"She has (a lot of / much) experience in international negotiations.",
+"There isn't (much / many) room left in the suitcase.",
+"I've been to Rome (much / many) times, and I still love it.",
+"Could you give me (some / an) advice on how to handle this client?",
+"There was (too much / too many) traffic on the way to the airport.",
+"Do you have (much / many) urgent tasks for today?"
+]);
+document.getElementById('a1').innerHTML="1 much (luggage — неисч.) · 2 much (time — неисч.) · 3 a lot of (утверждение + неисч. experience) · 4 much (room в значении «место» — неисч.) · 5 many (times в значении «разы» — исч.) · 6 some (advice — неисч., артикль an невозможен) · 7 too much (traffic — неисч.) · 8 many (tasks — исч. мн. ч.)";
+
+document.getElementById('e2').innerHTML=li([
+"Would you like ___ sparkling water or ___ coffee while you wait?",
+"There is hardly ___ milk left in the fridge — could you buy ___?",
+"You can book a consultation on ___ day that suits you next week.",
+"Did you find ___ useful information in that report?",
+"Could you lend me ___ cash? I forgot my wallet at home.",
+"She solved the problem without ___ help from her colleagues.",
+"___ guy from the delivery service called while you were out.",
+"If you have ___ questions after reading the contract, feel free to text me.",
+"Aren't there ___ direct flights to Madrid on Sunday?",
+"I brought ___ snacks for the road — help yourself!"
+]);
+document.getElementById('a2').innerHTML=li([
+"<b>some / some</b> — вежливое предложение (offer), ожидаем «да».",
+"<b>any / some</b> — <i>hardly</i> несёт отрицательный смысл (почти нет → any), а во второй части — просьба (request → some).",
+"<b>any</b> — утверждение в значении «любой, какой угодно день».",
+"<b>any</b> — обычный информационный вопрос (мы не знаем, была ли там полезная информация).",
+"<b>some</b> — просьба (request).",
+"<b>any</b> — слово <i>without</i> уже выражает отрицание.",
+"<b>Some</b> — разговорное значение «какой-то (незнакомый) парень» с ед. числом.",
+"<b>any</b> — условное предложение с <i>if</i>.",
+"<b>any</b> — отрицательный вопрос о наличии рейсов.",
+"<b>some</b> — утверждение, неопределённое количество («взяла перекусить»)."
+]);
+
+document.getElementById('e3').innerHTML=li([
+"Let's grab a coffee — we still have ___ time before the train leaves. <span class=hint>(a little / little)</span>",
+"Hurry up! We have ___ time left, and the gate closes in five minutes. <span class=hint>(a little / little)</span>",
+"She feels quite lonely in the new city because she has ___ friends there. <span class=hint>(a few / few)</span>",
+"Don't worry, I have ___ friends in Berlin who can show us around. <span class=hint>(a few / few)</span>",
+"___ people know what really happened behind closed doors. <span class=hint>(A few / Few)</span>",
+"There is ___ hope that the flight will take off on time in this storm. <span class=hint>(a little / little)</span>",
+"Could I ask you ___ quick questions before we wrap up? <span class=hint>(a few / few)</span>",
+"We've made only ___ progress so far, so we need to change our strategy. <span class=hint>(a little / little)</span>"
+]);
+document.getElementById('a3').innerHTML=li([
+"<b>a little</b> — времени немного, но достаточно, чтобы выпить кофе.",
+"<b>little</b> — времени критически мало, мы опаздываем.",
+"<b>few</b> — негативный контекст: друзей мало, поэтому ей одиноко.",
+"<b>a few</b> — позитивный контекст: есть несколько друзей, которые помогут.",
+"<b>Few</b> — мало кто знает (почти никто).",
+"<b>little</b> — надежды почти нет из-за шторма.",
+"<b>a few</b> — вежливая просьба: несколько быстрых вопросов.",
+"<b>a little</b> — после <i>only</i> всегда ставится вариант с артиклем (<i>only a little</i>)."
+]);
+
+document.getElementById('e4').innerHTML=li([
+"She gave me some really useful advices before my interview.",
+"I have much work to do over the weekend, so I can't join you.",
+"Would you like any help with those heavy bags?",
+"We didn't see nobody at the reception desk.",
+"There are very few traffic on Sunday mornings.",
+"He speaks a little Spanish words, enough to order food.",
+"Any of my colleagues know about my plans to relocate yet.",
+"How many luggage do we need to check in?"
+]);
+document.getElementById('a4').innerHTML=li([
+"She gave me <b>some really useful advice</b> before my interview. <span class=hint>(advice — неисч.)</span>",
+"I have <b>a lot of</b> work to do over the weekend... <span class=hint>(в утверждении вместо одинокого much нужен a lot of)</span>",
+"Would you like <b>some</b> help with those heavy bags? <span class=hint>(предложение помощи → some)</span>",
+"We didn't see <b>anybody</b> at the reception desk. / We saw <b>nobody</b>... <span class=hint>(только одно отрицание)</span>",
+"There is very <b>little</b> traffic on Sunday mornings. <span class=hint>(traffic — неисч., глагол is + little)</span>",
+"He speaks <b>a few</b> Spanish words... <span class=hint>(words — исч. мн. ч. → a few)</span>",
+"<b>None</b> of my colleagues know... / My colleagues don't know <b>anything</b> yet. <span class=hint>(any само по себе не работает как отрицательное подлежащее)</span>",
+"How <b>much</b> luggage do we need to check in? <span class=hint>(luggage — неисч.)</span>"
+]);
+
+document.getElementById('e5').innerHTML=li([
+"У тебя есть ко мне вопросы? <span class=hint>(any — как «артикль»)</span>",
+"Не могли бы вы прислать мне подробности по электронной почте? <span class=hint>(просьба → some)</span>",
+"Ты можешь позвонить мне в любой день на этой неделе. <span class=hint>(любой → any)</span>",
+"Я купила фрукты и воду по дороге домой. <span class=hint>(some — как «артикль», не переводим дословно)</span>",
+"У нас осталось мало времени, поэтому давай перейдём сразу к делу. <span class=hint>(дефицит → little / get straight to the point)</span>",
+"У нас есть немного времени до встречи — давай обсудим детали. <span class=hint>(достаточно → a little)</span>",
+"Он ушёл из офиса без каких-либо объяснений. <span class=hint>(without + any)</span>",
+"Мало кто готов менять карьеру после тридцати. <span class=hint>(мало людей → few)</span>",
+"В этом отчёте слишком много ненужной информации. <span class=hint>(too much + неисч.)</span>",
+"Хотите немного вина или газированной воды? <span class=hint>(угощение → some)</span>"
+]);
+document.getElementById('a5').innerHTML=li([
+"Do you have <b>any</b> questions for me?",
+"Could you send me <b>some</b> details by email?",
+"You can call me on <b>any</b> day this week.",
+"I bought <b>some</b> fruit and <b>some</b> water on my way home.",
+"We have <b>little</b> time left, so let's get straight to the point.",
+"We have <b>a little</b> time before the meeting — let's discuss the details.",
+"He left the office without <b>any</b> explanation.",
+"<b>Few</b> people are ready to change their career after thirty.",
+"There is <b>too much</b> unnecessary information in this report.",
+"Would you like <b>some</b> wine or sparkling water?"
+]);
+
+document.getElementById('e6').innerHTML=li([
+"Do you have <b>a lot of</b> free time during the week, or is your schedule usually packed?",
+"Are there <b>many</b> places in your city where you can work quietly with a laptop?",
+"Do you have <b>a few</b> close friends you can call at <b>any</b> time, or do you prefer keeping <b>a little</b> distance?",
+"When you travel, do you pack <b>a lot of</b> luggage or try to take as <b>little</b> as possible?",
+"Is there <b>any</b> advice you wish someone had given you five years ago?",
+"What things do you think people spend <b>too much</b> time or money on nowadays?",
+"In your opinion, why do <b>few</b> people stick to their New Year's resolutions?",
+"What gives you <b>a little</b> boost of energy when you feel overwhelmed?"
+]);
+</script>
+</body>
+</html>
