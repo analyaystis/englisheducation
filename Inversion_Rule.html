@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inversion: инверсия в английском языке</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--m:#4A1A26;--m2:#7A2E40;--g:#5F7284;--bg:#F1E9DB;--card:#FBF7EF;--ink:#2B1F22;--line:#DCE3E8;--pf:#c2185b;--ps:#1d6fa5;--ok:#2f7d5b;--bad:#b3362f;color-scheme:light}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif;padding-bottom:45px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0;line-height:1.15}
+header{background:var(--m);color:#F1E9DB;text-align:center;padding:36px 20px 17px}
+header h1{font-size:clamp(30px,6.5vw,48px)}header p{margin:8px 0 0;color:#d9c3b3}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:var(--m);padding:0 16px 18px}
+nav button{font:800 14px Manrope,sans-serif;border:1.5px solid #F1E9DB;background:transparent;color:#F1E9DB;padding:9px 20px;border-radius:999px;cursor:pointer}
+nav button.on{background:#F1E9DB;color:var(--m)}
+main{max-width:900px;margin:0 auto;padding:0 18px}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:clamp(26px,5vw,35px);color:var(--m2);margin:38px 0 13px;border-bottom:2px solid var(--m2);padding-bottom:7px;scroll-margin-top:16px}
+h3{font-size:24px;color:var(--m2);margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:13px}
+.card>p{margin:5px 0}
+.use{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--pf);border-radius:14px;padding:14px 18px;margin-bottom:13px}
+.use h3{color:var(--pf)}
+.use.alt{border-left-color:var(--ps)}
+.use.alt h3{color:var(--ps)}
+.why{color:var(--g);font-size:14px;margin:0 0 8px}
+.ex{margin:8px 0}.ex b,.pf{color:var(--pf);font-weight:800}.ex span{display:block;color:var(--g);font-size:14px}
+.ps{color:var(--ps);font-weight:800}.ru{color:var(--g);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);margin:8px 0 16px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--m);color:#F1E9DB}
+td.l{background:#e8dfcd;font-weight:800}
+.line{display:flex;align-items:stretch;gap:7px;margin:14px 0}
+.line div{flex:1;border-radius:11px;padding:11px;color:#fff;text-align:center;font-size:14px}
+.line b{display:block;font:700 19px 'Cormorant Garamond',serif}
+.line .ar{flex:none;background:none;color:var(--m2);font-size:24px;padding:0;align-self:center}
+.mk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mk div{background:var(--card);border:1px solid var(--line);border-left:7px solid var(--m2);border-radius:10px;padding:11px 14px;font-size:14px}
+.mk b{color:var(--m2);font-size:17px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pair>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pair .s{border-top:5px solid var(--ps)}.pair .p{border-top:5px solid var(--pf)}
+.pair small{display:block;font-weight:800;color:var(--g);margin-bottom:4px;text-transform:uppercase;font-size:11px;letter-spacing:.7px}
+.note{background:#eee3d7;border-left:6px solid var(--m2);padding:12px 15px;border-radius:10px;margin:12px 0}
+.jump-bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.jump-bar a{background:var(--card);border:1px solid var(--line);color:var(--m2);font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;text-decoration:none}
+.jump-bar a:hover{background:var(--m2);color:#F1E9DB}
+.mis{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mis div{border-radius:10px;padding:10px 13px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.mis .x{border-left:6px solid var(--bad)}.mis .v{border-left:6px solid var(--ok)}
+.step{display:flex;gap:12px;align-items:flex-start;margin:9px 0}
+.step i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--m);color:#fff;font:700 16px/30px Manrope;text-align:center;font-style:normal}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 15px;margin:9px 0 15px}
+summary{cursor:pointer;font-weight:800;color:var(--m2)}
+ol{padding-left:22px;margin:0}li{margin-bottom:12px}
+.hint{color:var(--g);font-size:13px}
+.formula{background:#eee3d7;border-radius:10px;padding:10px 14px;font-weight:800;color:var(--m);text-align:center;margin:8px 0;font-size:15px}
+footer{text-align:center;margin-top:42px;font:600 24px 'Cormorant Garamond',serif;color:var(--g)}
+@media(max-width:620px){.mis,.pair,.mk{grid-template-columns:1fr}.line{flex-direction:column}.line .ar{transform:rotate(90deg);align-self:center}.card{padding:13px}.use{padding:12px 14px}table{font-size:13px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Inversion</h1>
+<p>Инверсия в английском языке: как выделить главную мысль и сделать речь выразительной</p>
+</header>
+<nav>
+<button class="on" onclick="tab('rule',this)">Правило</button>
+<button onclick="tab('practice',this)">Практика</button>
+</nav>
+<main>
+<section id="rule" class="panel on">
+
+<div class="jump-bar">
+<a href="#idea">1. Что такое инверсия</a>
+<a href="#mechanics">2. Механика по временам</a>
+<a href="#groups">3. Группы слов-триггеров</a>
+<a href="#two-parts">4. Ловушка 2 частей (Only / Not until)</a>
+<a href="#other">5. Другие случаи инверсии</a>
+<a href="#mistakes">6. Типичные ошибки</a>
+</div>
+
+<h2 id="idea">1. Что такое inversion и зачем она нужна?</h2>
+<div class="card">
+<p><b>Inversion (инверсия)</b> — это намеренное изменение привычного порядка слов. В обычном утверждении мы ставим подлежащее перед глаголом. Но когда мы хотим <b>сделать высказывание более выразительным, подчеркнуть важность мысли, усилить эмоциональный эффект</b> или добавить тексту публицистической / академической весомости (как в статьях об алгоритмах, технологиях и обществе), мы выносим ограничивающее или отрицательное слово в самое начало.</p>
+<div class="line">
+<div style="background:#5F7284"><b>Обычный порядок</b>Subject + Verb + Object</div><div class="ar">→</div>
+<div style="background:#c2185b"><b>Инверсия</b>Trigger + Auxiliary + Subject + Main Verb</div>
+</div>
+<div class="note"><b>Главный лайфхак:</b> после слова-триггера предложение строится <b>точно так же, как обычный вопрос</b> — только в конце ставится точка, а не вопросительный знак!</div>
+</div>
+
+<div class="pair">
+<div class="s">
+<small>Нейтральный стиль (обычный порядок)</small>
+<p>I <b class="ps">have never seen</b> anything like this.<br><span class="ru">Я никогда не видел ничего подобного.</span></p>
+<p>We <b class="ps">should never trust</b> algorithms completely.<br><span class="ru">Мы никогда не должны полностью доверять алгоритмам.</span></p>
+</div>
+<div class="p">
+<small>Выразительный акцент (инверсия)</small>
+<p><b>Never</b> <b class="pf">have I seen</b> anything like this.<br><span class="ru">Никогда я не видел ничего подобного.</span></p>
+<p><b>Under no circumstances</b> <b class="pf">should we trust</b> this system.<br><span class="ru">Ни при каких обстоятельствах мы не должны доверять этой системе.</span></p>
+</div>
+</div>
+
+<h2 id="mechanics">2. Механика: как строить «вопросительный» порядок в разных временах</h2>
+<div class="card">
+<p>Самая частая трудность на уровне B1–B2 — забыть про вспомогательный глагол <b>do / does / did</b> в простых временах, где в обычном утверждении его нет.</p>
+</div>
+<table>
+<tr><th style="width:22%">Время / глагол</th><th>Обычное предложение</th><th>Предложение с инверсией</th></tr>
+<tr><td class="l">Present Simple<br><span class="ru">нужен do / does</span></td><td>Algorithms rarely <b>explain</b> their decisions.</td><td><b>Rarely do</b> algorithms <b>explain</b> their decisions.</td></tr>
+<tr><td class="l">Past Simple<br><span class="ru">нужен did + V1</span></td><td>Users seldom <b>realized</b> how data was collected.</td><td><b>Seldom did</b> users <b>realize</b> how data was collected.</td></tr>
+<tr><td class="l">Present / Past Perfect<br><span class="ru">have / has / had</span></td><td>We <b>have</b> never <b>faced</b> such rapid automation.</td><td><b>Never have</b> we <b>faced</b> such rapid automation.</td></tr>
+<tr><td class="l">Глагол to be<br><span class="ru">am / is / are / was / were</span></td><td>The system <b>is</b> at no time completely error-free.</td><td><b>At no time is</b> the system completely error-free.</td></tr>
+<tr><td class="l">Модальные глаголы<br><span class="ru">can / should / must / will</span></td><td>Companies <b>must</b> under no circumstances sell private data.</td><td><b>Under no circumstances must</b> companies sell private data.</td></tr>
+<tr><td class="l">Passive Voice<br><span class="ru">is / was + V3</span></td><td>Personal privacy <b>was</b> never so openly threatened.</td><td><b>Never was</b> personal privacy so openly threatened.</td></tr>
+</table>
+
+<h2 id="groups">3. Четыре главные группы слов-триггеров</h2>
+
+<div class="use">
+<h3>Группа 1. Частотность с отрицательным оттенком («никогда / редко / почти не»)</h3>
+<p class="why">Слова <b>never, rarely, seldom, hardly ever, scarcely ever</b>. Вынося их вперёд, мы подчёркиваем исключительность ситуации.</p>
+<div class="ex"><b>Never before have</b> algorithms had so much influence on public opinion.<span>Никогда прежде алгоритмы не оказывали такого сильного влияния на общественное мнение.</span></div>
+<div class="ex"><b>Rarely does</b> a recommendation feed show something outside our comfort zone.<span>Редко рекомендательная лента показывает что-то за пределами нашей зоны комфорта.</span></div>
+<div class="ex"><b>Seldom do</b> people read the terms and conditions before clicking “Accept”.<span>Редко люди читают пользовательское соглашение перед тем, как нажать «Принять».</span></div>
+</div>
+
+<div class="use alt">
+<h3>Группа 2. Категорический запрет и отсутствие («ни при каких условиях / ни в коем случае»)</h3>
+<p class="why">Фразы с <b>no</b> или <b>not</b>: <b>under no circumstances, in no way, on no account, at no time, not once, nowhere</b>.</p>
+<div class="ex"><b>Under no circumstances should</b> users share their passwords with third-party apps.<span>Ни при каких обстоятельствах пользователи не должны делиться паролями со сторонними приложениями.</span></div>
+<div class="ex"><b>In no way does</b> artificial intelligence replace human empathy.<span>Искусственный интеллект никоим образом не заменяет человеческую эмпатию.</span></div>
+<div class="ex"><b>On no account must</b> you ignore security warnings.<span>Ни в коем случае нельзя игнорировать предупреждения безопасности.</span></div>
+<div class="ex"><b>Not once did</b> the platform warn us about the algorithm update.<span>Ни разу платформа не предупредила нас об обновлении алгоритма.</span></div>
+<div class="ex"><b>Nowhere can</b> you find a completely unbiased news source nowadays.<span>Нигде сейчас не найдёшь абсолютно непредвзятый источник новостей.</span></div>
+</div>
+
+<div class="use">
+<h3>Группа 3. Ограничивающие выражения с ONLY и NOT ONLY</h3>
+<p class="why"><b>Not only ... but also</b> («не только ..., но и»), а также выражения времени и условия с <b>only</b>: <b>only then, only later, only once, only in this way, only by + V-ing</b>.</p>
+<div class="ex"><b>Not only does</b> the algorithm track your clicks, <b>but it also</b> predicts your mood.<span>Алгоритм не только отслеживает ваши клики, но и предсказывает ваше настроение.</span></div>
+<div class="ex"><b>Only then did</b> we understand how the ranking system actually worked.<span>Только тогда мы поняли, как на самом деле работала система ранжирования.</span></div>
+<div class="ex"><b>Only by questioning</b> the results <b>can</b> we avoid digital manipulation.<span>Только подвергая результаты сомнению, мы можем избежать цифровой манипуляции.</span></div>
+</div>
+
+<div class="use alt">
+<h3>Группа 4. «Едва / как только» — Hardly, Scarcely, Barely, No sooner</h3>
+<p class="why">Показывают, что одно событие произошло мгновенно после другого. Обычно используется <b>Past Perfect</b> в первой части и <b>Past Simple</b> во второй.</p>
+<div class="mk" style="margin-bottom:10px">
+<div><b>Hardly / Scarcely / Barely + had + S + V3 ... WHEN + Past Simple</b><br><i>Hardly had I closed the app when another notification popped up.</i></div>
+<div><b>No sooner + had + S + V3 ... THAN + Past Simple</b><br><i>No sooner had the video gone viral than the platform deleted it.</i></div>
+</div>
+<div class="ex"><b>Hardly had</b> the new feature launched <b>when</b> users started complaining about privacy.<span>Едва новая функция запустилась, как пользователи начали жаловаться на конфиденциальность.</span></div>
+<div class="ex"><b>No sooner had</b> she searched for flights <b>than</b> ads for hotels appeared everywhere.<span>Не успела она поискать авиабилеты, как повсюду появилась реклама отелей.</span></div>
+</div>
+
+<h2 id="two-parts">4. Главная ловушка уровня B2: выражения из двух частей</h2>
+<div class="card">
+<p>Если выражение в начале предложения включает в себя <b>целое придаточное предложение</b> (после <i>Only after, Only when, Only if, Not until</i>), то <b>инверсия происходит НЕ сразу после него, а во ВТОРОЙ (главной) части предложения</b>!</p>
+<div class="formula">Not until / Only when / Only after + [обычный порядок слов] + [ИНВЕРСИЯ в главной части]</div>
+<div class="step"><i>1</i><div><b>Not until</b> the data leak happened <i>(обычный порядок)</i> <b>did the company change</b> its policy <i>(инверсия!)</i>.<br><span class="ru">Только после того как произошла утечка данных, компания изменила свою политику.</span></div></div>
+<div class="step"><i>2</i><div><b>Only when</b> you turn off recommendations <i>(обычный порядок)</i> <b>do you realize</b> how much time you spend scrolling <i>(инверсия!)</i>.<br><span class="ru">Только когда отключаешь рекомендации, понимаешь, сколько времени тратишь на скроллинг.</span></div></div>
+<div class="step"><i>3</i><div><b>Only after</b> analyzing thousands of posts <i>(оборот)</i> <b>did researchers notice</b> a clear pattern <i>(инверсия!)</i>.<br><span class="ru">Только проанализировав тысячи постов, исследователи заметили чёткую закономерность.</span></div></div>
+</div>
+
+<h2 id="other">5. Другие полезные случаи инверсии (для свободного чтения и речи)</h2>
+<div class="mk">
+<div><b>So / Such ... that (усиление результата)</b><br><i><b>So fast was</b> the spread of fake news that nobody could stop it.</i><br><span class="ru">Настолько быстрым было распространение фейков, что никто не мог это остановить.</span></div>
+<div><b>Little + know / realize / suspect</b><br><i><b>Little did</b> they <b>know</b> that the algorithm was recording every click.</i><br><span class="ru">Они и не подозревали, что алгоритм записывал каждый клик.</span></div>
+<div><b>So / Neither / Nor (согласие в диалоге)</b><br>— I don't trust clickbait headlines.<br>— <b>Neither do I.</b> / <b>Nor do I.</b> (Я тоже.)</div>
+<div><b>Условные предложения без IF (формальный стиль)</b><br><i><b>Should</b> you need help, let me know.</i> (= If you should need...)<br><i><b>Had</b> I known about the bug, I wouldn't have updated the app.</i> (= If I had known...)</div>
+</div>
+
+<h2 id="mistakes">6. Типичные ошибки</h2>
+<div class="mis">
+<div class="x">❌ Never I have seen such a smart algorithm.</div><div class="v">✅ Never <b>have I</b> seen such a smart algorithm.<br><span class="ru">После отрицательного слова в начале нужен порядок слов как в вопросе.</span></div>
+<div class="x">❌ Rarely algorithms explain their logic.</div><div class="v">✅ Rarely <b>do</b> algorithms <b>explain</b> their logic.<br><span class="ru">В Present Simple не забываем вспомогательный глагол do / does.</span></div>
+<div class="x">❌ Under no circumstances you should share your code.</div><div class="v">✅ Under no circumstances <b>should you</b> share your code.<br><span class="ru">Модальный глагол should выходит перед подлежащим you.</span></div>
+<div class="x">❌ Not until did he read the article, he understood it.</div><div class="v">✅ Not until he read the article <b>did he understand</b> it.<br><span class="ru">С Not until / Only when инверсия ставится во второй части предложения.</span></div>
+<div class="x">❌ No sooner had I logged in when the site crashed.</div><div class="v">✅ No sooner had I logged in <b>than</b> the site crashed.<br><span class="ru">В паре с No sooner используется <b>than</b>, а with Hardly — <b>when</b>.</span></div>
+<div class="x">❌ Under no circumstances shouldn't we trust it.</div><div class="v">✅ Under no circumstances <b>should we</b> trust it.<br><span class="ru">В английском только одно отрицание: фраза с no уже отрицательная.</span></div>
+</div>
+</section>
+
+<section id="practice" class="panel">
+<h2>Task 1. Choose the correct option</h2>
+<p class="ru">Выбери грамматически правильный вариант с учётом времени и порядка слов.</p>
+<div class="card"><ol id="e1"></ol></div>
+<details><summary>Answers</summary><p id="a1"></p></details>
+
+<h2>Task 2. Rewrite the sentences using inversion</h2>
+<p class="ru">Перестрой предложения так, чтобы выделенное выражение стояло в самом начале. Обращай внимание на вспомогательные глаголы.</p>
+<div class="card"><ol id="e2"></ol></div>
+<details><summary>Answers</summary><ol id="a2"></ol></details>
+
+<h2>Task 3. Two-part sentences: Only when / Not until / Hardly / No sooner</h2>
+<p class="ru">Раскрой скобки и поставь глагол в нужную форму. Помни, в какой именно части предложения нужна инверсия!</p>
+<div class="card"><ol id="e3"></ol></div>
+<details><summary>Answers & explanations</summary><ol id="a3"></ol></details>
+
+<h2>Task 4. Find and correct the mistake</h2>
+<p class="ru">В каждом предложении есть одна ошибка в структуре инверсии или согласовании слов.</p>
+<div class="card"><ol id="e4"></ol></div>
+<details><summary>Answers</summary><ol id="a4"></ol></details>
+
+<h2>Task 5. Translate into English using inversion</h2>
+<p class="ru">Переведи предложения на английский, начиная с выражения в скобках.</p>
+<div class="card"><ol id="e5"></ol></div>
+<details><summary>Suggested answers</summary><ol id="a5"></ol></details>
+
+<h2>Task 6. Speaking & Personalization</h2>
+<p class="ru">Закончи предложения своими мыслями и обсуди их на уроке.</p>
+<div class="card"><ol id="e6"></ol></div>
+</section>
+<footer>voronovaschool</footer>
+</main>
+<script>
+function tab(id,b){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
+
+document.getElementById('e1').innerHTML=li([
+"Never before (I have / have I) seen such a realistic AI-generated video.",
+"Under no circumstances (you must / must you) click on suspicious links.",
+"Rarely (algorithms show / do algorithms show) how they rank our posts.",
+"Not only (does this app save / this app saves) time, but it also reduces stress.",
+"Little (they knew / did they know) that their conversation was being recorded.",
+"No sooner had I opened the news feed (when / than) I saw ten ads in a row.",
+"At no time (was the system / the system was) completely safe from hackers.",
+"Seldom (we realize / do we realize) how much data our phones collect every day."
+]);
+document.getElementById('a1').innerHTML="1 have I · 2 must you · 3 do algorithms show · 4 does this app save · 5 did they know · 6 than (с No sooner всегда than) · 7 was the system · 8 do we realize";
+
+document.getElementById('e2').innerHTML=li([
+"We should <b>under no circumstances</b> rely blindly on automated decisions.",
+"I have <b>never</b> met anyone so obsessed with social media metrics.",
+"Users <b>rarely</b> check the privacy settings on new platforms.",
+"The company <b>not once</b> apologized for the data leak.",
+"Social media <b>not only</b> connects people, but it also creates echo chambers.",
+"We can solve this problem <b>only in this way</b>.",
+"You will <b>nowhere</b> find a more detailed analysis of this trend.",
+"He <b>little</b> suspected that his account had already been hacked."
+]);
+document.getElementById('a2').innerHTML=li([
+"<b>Under no circumstances should we</b> rely blindly on automated decisions.",
+"<b>Never have I</b> met anyone so obsessed with social media metrics.",
+"<b>Rarely do users</b> check the privacy settings on new platforms.",
+"<b>Not once did the company</b> apologize for the data leak.",
+"<b>Not only does social media</b> connect people, but it also creates echo chambers.",
+"<b>Only in this way can we</b> solve this problem.",
+"<b>Nowhere will you</b> find a more detailed analysis of this trend.",
+"<b>Little did he</b> suspect that his account had already been hacked."
+]);
+
+document.getElementById('e3').innerHTML=li([
+"Not until the scandal broke out ___ (the platform / admit) its mistake.",
+"Only when you delete social media for a week ___ (you / notice) how noisy your mind was.",
+"Hardly ___ (I / finish) reading the article when my friend sent me the exact same link.",
+"Only after testing the algorithm for months ___ (the team / launch) it publicly.",
+"No sooner ___ (she / mention) buying a new laptop than ads for computers flooded her feed.",
+"Only by analyzing different sources ___ (we / get) an objective picture of the news."
+]);
+document.getElementById('a3').innerHTML=li([
+"<b>did the platform admit</b> — в первой части с <i>Not until</i> обычный порядок, инверсия во второй части (Past Simple).",
+"<b>do you notice</b> — после придаточного с <i>Only when</i> идёт инверсия в Present Simple.",
+"<b>had I finished</b> — после <i>Hardly</i> в начале предложения сразу идёт инверсия (Past Perfect).",
+"<b>did the team launch</b> — после оборота <i>Only after + V-ing</i> ставим инверсию в главной части.",
+"<b>had she mentioned</b> — после <i>No sooner</i> сразу ставим инверсию в Past Perfect.",
+"<b>can we get / do we get</b> — после <i>Only by + V-ing</i> идёт инверсия в главной части."
+]);
+
+document.getElementById('e4').innerHTML=li([
+"Never I have been so shocked by a news headline.",
+"Under no circumstances shouldn't you share your bank details online.",
+"Seldom people think about how recommendation algorithms work.",
+"Only when did I turn off notifications, I finally focused on my work.",
+"Hardly had the meeting started than my internet connection dropped.",
+"In no way this technology is going to replace real teachers.",
+"Not only she speaks three languages, but she also writes code.",
+"Had I knew about the update, I would have backed up my files."
+]);
+document.getElementById('a4').innerHTML=li([
+"Never <b>have I</b> been so shocked by a news headline. <span class=hint>(инверсия: have перед I)</span>",
+"Under no circumstances <b>should you</b> share your bank details online. <span class=hint>(убираем двойное отрицание)</span>",
+"Seldom <b>do people</b> think about how recommendation algorithms work. <span class=hint>(нужен вспомогательный глагол do)</span>",
+"Only when I turned off notifications <b>did I</b> finally focus on my work. <span class=hint>(инверсия во второй части предложения)</span>",
+"Hardly had the meeting started <b>when</b> my internet connection dropped. <span class=hint>(после Hardly ставим when, а не than)</span>",
+"In no way <b>is this technology</b> going to replace real teachers. <span class=hint>(глагол is перед подлежащим)</span>",
+"Not only <b>does she speak</b> three languages, but she also writes code. <span class=hint>(нужен глагол does + инфинитив speak)</span>",
+"Had I <b>known</b> about the update, I would have backed up my files. <span class=hint>(в 3-м типе условных нужна форма V3 — known)</span>"
+]);
+
+document.getElementById('e5').innerHTML=li([
+"Никогда прежде я не читал настолько убедительную статью об алгоритмах. <span class=hint>(Never before...)</span>",
+"Ни при каких обстоятельствах мы не должны принимать решения без проверки фактов. <span class=hint>(Under no circumstances...)</span>",
+"Редко пользователи задумываются о том, почему видят именно эту рекламу. <span class=hint>(Rarely...)</span>",
+"Эта система не только экономит наше время, но и помогает избежать ошибок. <span class=hint>(Not only...)</span>",
+"Только когда мы отключили интернет, мы поняли, как сильно от него зависим. <span class=hint>(Only when...)</span>",
+"Едва я опубликовал пост, как получил десятки комментариев. <span class=hint>(Hardly...)</span>",
+"Ни разу он не пожалел о своём решении сменить профессию. <span class=hint>(Not once...)</span>",
+"Она и не подозревала, что её проект станет настолько популярным. <span class=hint>(Little...)</span>"
+]);
+document.getElementById('a5').innerHTML=li([
+"<b>Never before have I</b> read such a convincing article about algorithms.",
+"<b>Under no circumstances should we</b> make decisions without checking the facts.",
+"<b>Rarely do users</b> think about why they see these particular ads.",
+"<b>Not only does this system</b> save our time, but it also helps to avoid mistakes.",
+"<b>Only when we</b> turned off the internet <b>did we realize</b> how much we depend on it.",
+"<b>Hardly had I</b> published the post <b>when</b> I received dozens of comments.",
+"<b>Not once did he</b> regret his decision to change his career.",
+"<b>Little did she</b> suspect / know that her project would become so popular."
+]);
+
+document.getElementById('e6').innerHTML=li([
+"<b>Never before have I</b> tried ... (расскажите о новом опыте, который вас удивил).",
+"<b>Under no circumstances would I</b> agree to ... (что для вас является строгим принципом в работе или жизни?).",
+"<b>Rarely do I</b> spend time on ... (на какие вещи вы стараетесь не тратить время?).",
+"<b>Not only does</b> learning English help me ..., <b>but it also</b> ...",
+"<b>Only when I</b> ... <b>do I feel</b> truly relaxed and recharged.",
+"<b>Little did I know</b> five years ago that today I would ..."
+]);
+</script>
+</body>
+</html>
