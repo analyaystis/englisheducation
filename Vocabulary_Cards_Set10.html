@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocabulary Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--m:#4A1A26;--m2:#7A2E40;--g:#5F7284;--gl:#DCE3E8;--b:#F1E9DB;--b2:#FBF7EF;--ink:#2B1F22}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--b);color:var(--ink);font:400 17px/1.5 Manrope,system-ui,sans-serif;padding:0 0 50px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+header{background:var(--m);color:var(--b);text-align:center;padding:36px 20px 20px}
+header h1{font-size:clamp(30px,6vw,44px)}
+header p{color:#C9B8A6;margin:8px 0 0;font-size:15px;letter-spacing:.5px}
+nav{display:flex;justify-content:center;gap:8px;background:var(--m);padding:0 16px 18px;flex-wrap:wrap}
+nav button,.tools button{font-family:Manrope,sans-serif;font-weight:800;font-size:13px;border:1.5px solid var(--b);background:transparent;color:var(--b);padding:8px 16px;border-radius:999px;cursor:pointer}
+nav button.active{background:var(--b);color:var(--m)}
+.tools{display:flex;justify-content:center;gap:10px;margin:20px 16px 0;flex-wrap:wrap}
+.tools button{border-color:var(--m);color:var(--m)}
+.stage{max-width:560px;margin:22px auto 0;padding:0 18px}
+.progress{height:6px;background:var(--gl);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.progress i{display:block;height:100%;background:var(--m);width:0;transition:width .25s}
+.counter{text-align:center;color:var(--g);font-size:14px;font-weight:600;margin-bottom:14px}
+.scene{perspective:1200px}
+.card{position:relative;height:300px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:1px solid var(--gl);background:var(--b2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;box-shadow:0 8px 24px rgba(74,26,38,.10)}
+.back{transform:rotateY(180deg);background:#fff;border-color:var(--m2)}
+.tag{position:absolute;top:14px;left:0;right:0;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--m2)}
+.q{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(24px,5.5vw,34px);color:var(--m);line-height:1.15}
+.pr{color:var(--g);font-size:15px;font-style:italic;margin-top:10px}
+.ans{font-size:clamp(20px,4.5vw,26px);font-weight:600;color:var(--ink);line-height:1.3}
+.hint{position:absolute;bottom:12px;left:0;right:0;font-size:12px;color:var(--g)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.nav2 button{flex:1;font-family:Manrope,sans-serif;font-weight:800;font-size:15px;padding:13px;border-radius:12px;border:1.5px solid var(--m);background:var(--m);color:var(--b);cursor:pointer}
+.nav2 button.sec{background:transparent;color:var(--m)}
+.nav2 button:disabled{opacity:.35;cursor:default}
+footer{text-align:center;padding:40px 16px 10px;color:var(--g);font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
+</style></head>
+<body>
+<header>
+<h1>Vocabulary Cards</h1>
+<p>Нажми на карточку, чтобы перевернуть</p>
+</header>
+<nav id="nav"></nav>
+<div class="tools">
+<button id="dir" onclick="toggleDir()">EN → RU</button>
+<button onclick="shuffle()">Перемешать</button>
+</div>
+<div class="stage">
+<div class="progress"><i id="bar"></i></div>
+<div class="counter" id="counter"></div>
+<div class="scene"><div class="card" id="card" onclick="flip()"></div></div>
+<div class="nav2">
+<button class="sec" id="prev" onclick="go(-1)">← Назад</button>
+<button id="next" onclick="go(1)">Дальше →</button>
+</div>
+</div>
+<footer>voronovaschool</footer>
+<script>
+// [англ, перевод, определение (необязательно)]
+const SETS = {
+ "Маркетинг, психология и статус": [
+  ["discrepancy","расхождение, несоответствие, противоречие"],
+  ["self-esteem","самооценка"],
+  ["be willing to buy something","быть готовым купить что-либо"],
+  ["aspire to something","стремиться к чему-либо, страстно желать"],
+  ["put something to the test","проверить что-либо на практике, испытать"],
+  ["no-frills packaging","простая упаковка без излишеств"],
+  ["aspirational product","имиджевый товар (продукт, ассоциирующийся с успехом)"],
+  ["vulnerability","уязвимость"],
+  ["credibility","доверие, авторитет, достоверность"],
+  ["feel tempted to do something","испытывать искушение сделать что-либо"],
+  ["appeal to customers","привлекать покупателей, нравиться клиентам"],
+  ["be in the red","быть в минусе / в убытке / в долгах"],
+  ["acquire","приобретать, получать, усваивать"],
+  ["splash out on (splurge)","раскошелиться на что-то, шикануть"]
+ ],
+ "Характер, эмоции и состояния": [
+  ["laid-back","расслабленный, невозмутимый, непринуждённый"],
+  ["assertive","уверенный в себе, умеющий отстаивать свою позицию"],
+  ["considerate","внимательный, чуткий, заботящийся о других"],
+  ["bubbly","жизнерадостный, энергичный, искрящийся"],
+  ["committed (to)","преданный (чему-либо), настроенный серьёзно"],
+  ["restrainedly","сдержанно"],
+  ["reserved","сдержанный, замкнутый, необщительный"],
+  ["abrupt","резкий, отрывистый, внезапный"],
+  ["drained","вымотанный, истощённый, опустошённый"],
+  ["absent-minded","рассеянный, забывчивый"],
+  ["on edge","на взводе, напряжённый, нервный"],
+  ["petulant","капризный, раздражительный, обидчивый"],
+  ["whiny","ноющий, плаксивый, вечно жалующийся"],
+  ["content","довольный, удовлетворённый"],
+  ["conscientious","добросовестный, ответственный, старательный"],
+  ["conscious","находящийся в сознании; осознающий"],
+  ["conscience","совесть"],
+  ["hunky","привлекательный, статный, мускулистый (о мужчине)"],
+  ["sketchy","сомнительный, подозрительный, стрёмный"],
+  ["tedious","утомительный, нудный, однообразный"],
+  ["despise","презирать, питать отвращение"],
+  ["menace","угроза, опасность; заноза / хулиган"]
+ ],
+ "Фразовые глаголы и действия": [
+  ["step up","активизироваться, усилить усилия"],
+  ["opt out of","отказаться от участия"],
+  ["opt in","согласиться участвовать"],
+  ["hold back","сдерживать, удерживать"],
+  ["let up","ослабевать, стихать"],
+  ["take over","взять под контроль, перенять обязанности"],
+  ["get away with","выйти сухим из воды, избежать наказания"],
+  ["keep up with","успевать за, держаться на уровне, быть в курсе"],
+  ["pick on","придираться к, задирать"],
+  ["blow up","взорваться (в т.ч. от злости); раздуть скандал; резко стать популярным"],
+  ["coop up","запереть, держать в тесном/замкнутом пространстве"],
+  ["to be kicked off","быть выгнанным / уволенным; стартовать (о событии)"],
+  ["be forced out","быть вынужденным уйти (с должности, из компании)"],
+  ["pull off","провернуть, успешно справиться с трудным делом"],
+  ["kick in","начать действовать (о лекарстве, эффекте, правиле)"],
+  ["delve into","углубиться в, детально изучить, покопаться в"],
+  ["burst into tears","разрыдаться"],
+  ["to foul someone","нарушить правила против игрока, совершить фол на ком-то"],
+  ["to be fouled","стать объектом нарушения, когда против тебя нарушают правила"]
+ ],
+ "Идиомы и разговорные выражения": [
+  ["fly off the handle","выйти из себя, вспылить, сорваться"],
+  ["throw a hissy fit (over)","закатить истерику (из-за чего-либо)"],
+  ["I don’t buy it","я в это не верю / не покупаюсь на это"],
+  ["stretch the truth","приукрашивать правду, преувеличивать"],
+  ["dig it","нравиться, кайфовать от чего-то (разг.)"],
+  ["for what it’s worth","если это имеет значение / если тебе интересно моё мнение"],
+  ["it slipped my mind","это вылетело у меня из головы"],
+  ["go blank","«выключиться», опустеть (о голове/памяти — всё забыть)"],
+  ["call the shots","командовать, принимать главные решения, заправлять"],
+  ["bend over backwards","вывернуться наизнанку, из кожи вон лезть (чтобы угодить)"],
+  ["take at face value","принимать за чистую монету"],
+  ["be left holding the baby","остаться крайним, расхлёбывать чужие проблемы"],
+  ["nurse a drink","тянуть / потягивать один напиток долгое время"],
+  ["dodge the bullet","чудом избежать проблемы / беды, пронесло"],
+  ["lie through your teeth","врать и не краснеть, нагло лгать"],
+  ["flop-a-roonie","полный провал, фиаско (шутл. разг.)"]
+ ],
+ "Общие слова и оттенки": [
+  ["coincidence","совпадение"],
+  ["ancestors","предки"],
+  ["to be specific about","быть конкретным в чём-либо"],
+  ["to be particular about","быть разборчивым, привередливым"],
+  ["thoroughly","тщательно, досконально; полностью"],
+  ["presumably","предположительно, вероятно, по-видимому"]
+ ]
+};
+let cur = "Все", dir = "en", list = [], i = 0;
+const names = ["Все", ...Object.keys(SETS)];
+function build(){
+  list = [];
+  (cur==="Все" ? Object.keys(SETS) : [cur]).forEach(k=>SETS[k].forEach(c=>list.push({set:k,c})));
+  i = 0;
+}
+function render(){
+  document.getElementById('nav').innerHTML = names.map(n=>'<button class="'+(n===cur?'active':'')+'" data-tab="'+n+'">'+n+'</button>').join('');
+  document.querySelectorAll('#nav button').forEach(btn=>btn.onclick=()=>setTab(btn.dataset.tab));
+  const o = list[i], [en,ru,df] = o.c;
+  const card = document.getElementById('card');
+  card.classList.remove('flip');
+  const front = dir==="en"
+    ? '<div class="q">'+en+'</div>'
+    : '<div class="q">'+ru+'</div>';
+  const back = dir==="en"
+    ? '<div class="ans">'+ru+'</div>'
+    : '<div class="q">'+en+'</div>';
+  card.innerHTML = '<div class="face front"><div class="tag">'+o.set+'</div>'+front+'<div class="hint">нажми, чтобы перевернуть</div></div>'+
+                   '<div class="face back"><div class="tag">'+o.set+'</div>'+back+(df?'<div class="pr">'+df+'</div>':'')+'</div>';
+  document.getElementById('counter').textContent = (i+1)+' / '+list.length;
+  document.getElementById('bar').style.width = ((i+1)/list.length*100)+'%';
+  document.getElementById('prev').disabled = i===0;
+  document.getElementById('next').disabled = i===list.length-1;
+}
+function flip(){document.getElementById('card').classList.toggle('flip');}
+function go(d){const n=i+d; if(n<0||n>=list.length) return; i=n; render();}
+function setTab(n){cur=n; build(); render();}
+function toggleDir(){dir = dir==="en"?"ru":"en"; document.getElementById('dir').textContent = dir==="en"?"EN → RU":"RU → EN"; render();}
+function shuffle(){
+  for(let k=list.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[list[k],list[j]]=[list[j],list[k]];}
+  i=0; render();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') go(1);
+  else if(e.key==='ArrowLeft') go(-1);
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault(); flip();}
+});
+let sx=null;
+document.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(sx===null) return;
+  const dx=e.changedTouches[0].clientX-sx; sx=null;
+  if(Math.abs(dx)>60) go(dx<0?1:-1);
+},{passive:true});
+build(); render();
+</script>
+</body></html>
